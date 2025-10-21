@@ -1,0 +1,244 @@
+<!--
+  Arquivo: site_restaurante.html
+  Descrição: Site completo do Bistrô da Lú (HTML/CSS/JS) personalizado.
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bistrô da Lú — Sabores que abraçam, memórias que ficam</title>
+  <meta name="description" content="Bistrô da Lú — culinária brasileira, pratos afetivos e ambiente acolhedor.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f2f5ea;
+      --accent:#708238;
+      --accent-2:#d9e2c8;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --radius:14px;
+      --glass: rgba(255,255,255,0.6);
+      --maxwidth:1100px;
+      --shadow: 0 6px 18px rgba(15,15,15,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:#222;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    .nav-link:hover{background:rgba(0,0,0,0.04);color:#111}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:var(--shadow)}
+    .mobile-toggle{display:none}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .hero-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+    .kicker{display:inline-block;background:var(--accent);color:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    .hero h2{margin:12px 0 8px;font-size:28px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .actions{display:flex;gap:10px}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .menu-item{background:linear-gradient(180deg,#fff,#fff);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(0,0,0,0.03)}
+    .menu-thumb{width:72px;height:72px;border-radius:10px;background:#eee;flex-shrink:0;display:block}
+    .menu-desc{flex:1}
+    .price{font-weight:700;color:var(--accent)}
+
+    .reserve{display:flex;flex-direction:column;gap:10px}
+    .field{display:flex;flex-direction:column}
+    input,select,textarea{padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:14px}
+    .row{display:flex;gap:10px}
+    .row > *{flex:1}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+
+    section{padding:36px 0}
+    h3{margin:0 0 12px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.container{padding:18px}nav{display:none}.mobile-toggle{display:block}.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Lú</div>
+        <div>
+          <h1>Bistrô da Lú</h1>
+          <div style="font-size:12px;color:var(--muted)">Culinária: Brasileira</div>
+        </div>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#cardapio">Cardápio</a>
+        <a class="nav-link" href="#reservar">Reservas</a>
+        <a class="nav-link" href="#contato">Contato</a>
+        <a class="btn" href="#reservar">Reservar mesa</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="kicker">Aberto hoje — 11:00–23:00</span>
+        <h2>Sabores que abraçam, memórias que ficam.</h2>
+        <p>Bem-vindo ao Bistrô da Lú. Pratos brasileiros preparados com carinho, em um ambiente acolhedor e elegante.</p>
+        <div class="actions">
+          <a class="btn" href="#cardapio">Ver Cardápio</a>
+          <a class="nav-link" href="#galeria">Galeria</a>
+        </div>
+        <div class="menu-grid" style="margin-top:20px">
+          <article class="menu-item">
+            <img class="menu-thumb" src="https://picsum.photos/seed/feijoada/200/200" alt="Feijoada">
+            <div class="menu-desc">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>Feijoada</strong>
+                <div class="price">R$ 42,00</div>
+              </div>
+              <div style="font-size:13px;color:var(--muted)">Feijoada completa com arroz, farofa e laranja.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="card hero-card" aria-labelledby="reservar">
+        <h3 id="reservar">Reserve sua mesa</h3>
+        <form id="reserveForm" class="reserve" onsubmit="return handleReserve(event)">
+          <div class="field"><label for="name">Nome</label><input id="name" name="name" required placeholder="Seu nome" /></div>
+          <div class="row">
+            <div class="field"><label for="date">Data</label><input id="date" name="date" type="date" required /></div>
+            <div class="field"><label for="time">Hora</label><input id="time" name="time" type="time" required /></div>
+          </div>
+          <div class="field"><label for="people">Pessoas</label><select id="people" name="people" required>
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6+">6+</option>
+          </select></div>
+          <div class="field"><label for="note">Observações (opcional)</label><textarea id="note" name="note" rows="3" placeholder="Ex: preferência por mesa na varanda"></textarea></div>
+          <button class="btn" type="submit">Enviar reserva</button>
+          <div id="reserveMsg" style="font-size:13px;color:var(--muted)"></div>
+        </form>
+      </aside>
+    </section>
+
+    <section id="sobre">
+      <div class="card">
+        <h3>Sobre o restaurante</h3>
+        <p style="color:var(--muted)">No Bistrô da Lú valorizamos ingredientes brasileiros e práticas sustentáveis. Nosso objetivo é oferecer pratos afetivos em um ambiente acolhedor e elegante.</p>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <h3>Cardápio</h3>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:12px">
+        <div>
+          <div class="card">
+            <h4>Prato principal</h4>
+            <ul style="padding-left:18px;margin:8px 0 0;color:var(--muted)">
+              <li>Feijoada — R$ 42,00 — Feijoada completa com arroz, farofa e laranja</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4>Horários & Endereço</h4>
+          <div style="color:var(--muted);margin-top:6px">11:00 às 23:00<br>Quadra 13, Casa 36A — Setor Leste, Gama</div>
+          <div style="margin-top:12px"><a class="nav-link" href="mailto:contato@bistrodalu.com">contato@bistrodalu.com</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h3>Galeria</h3>
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://picsum.photos/seed/gal1/800/600" alt="Imagem 1">
+        <img src="https://picsum.photos/seed/gal2/800/600" alt="Imagem 2">
+        <img src="https://picsum.photos/seed/gal3/800/600" alt="Imagem 3">
+      </div>
+    </section>
+
+    <section id="contato">
+      <h3>Contato</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px">
+        <div class="card">
+          <form id="contactForm" onsubmit="return handleContact(event)">
+            <div class="field"><label for="cname">Nome</label><input id="cname" required></div>
+            <div class="field"><label for="cemail">Email</label><input id="cemail" type="email" required></div>
+            <div class="field"><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="4" required></textarea></div>
+            <button class="btn" type="submit">Enviar mensagem</button>
+            <div id="contactMsg" style="color:var(--muted);font-size:13px;margin-top:8px"></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>Nos encontre</h4>
+          <p style="color:var(--muted)">Endereço: Quadra 13, Casa 36A — Setor Leste, Gama</p>
+          <div style="width:100%;height:220px;border-radius:10px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;color:var(--muted)">Mapa (adicione embed do Google Maps aqui)</div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="color:var(--muted)">© <span id="year"></span> Bistrô da Lú — Todos os direitos reservados</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="nav-link" href="#">Instagram</a>
+          <a class="nav-link" href="#">Facebook</a>
+          <a class="nav-link" href="#">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    mobileToggle && mobileToggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex') nav.style.display = 'none'; else nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.right = '18px';
+      nav.style.top = '72px';
+      nav.style.background = 'white';
+      nav.style.padding = '12px';
+      nav.style.borderRadius = '12px';
+      nav.style.boxShadow = '0 8px 24px rgba(0,0,0,0.08)';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleReserve(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const people = document.getElementById('people').value;
+      const note = document.getElementById('note').value.trim();
+      const msgEl = document.getElementById('reserveMsg');
+      if(!name || !date || !time){ msgEl.textContent = 'Preencha nome, data e hora.'; return false; }
+      const selected = new Date(date + 'T' + time);
+      const now = new Date();
+      if(selected < now){ msgEl.textContent = 'Por favor escolha data e hora no futuro.'; return false; }
+      const reservation = {name,date,time,people,note,createdAt:new Date().toISOString()};
+      const list = JSON.parse(localStorage.getItem('reservations')||'[]');
+      list.push(reservation);
+      localStorage.setItem('reservations', JSON.stringify(list));
+      msgEl.style.color = 'green';
+      msgEl.textContent = `Reserva salva localmente — ${date} às ${time} para ${people}
